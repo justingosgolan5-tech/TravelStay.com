@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelStay.com - Service Blueprint Project</title>
+    <style>
+        :root {
+            --primary: #800000; /* Maroon from Sorsogon State University */
+            --secondary: #e67e22; /* Warm Orange representing travel/hospitality */
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --gray: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Institutional Header */
+        .inst-header {
+            background: #fff;
+            padding: 15px 20px;
+            border-bottom: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .inst-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inst-info h5 {
+            color: var(--primary);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .inst-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #4a0000 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #ffcccc;
+            margin-bottom: 25px;
+        }
+
+        .meta-box {
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            margin-top: 10px;
+        }
+
+        .meta-box p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        section h3 {
+            color: var(--primary);
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        /* Project Overview Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .card h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* Interactive Blueprint Steps */
+        .steps-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .step-bubble {
+            flex: 0 0 auto;
+            background: #eef2f5;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+            border: 1px solid #dcdde1;
+        }
+
+        .step-bubble:hover {
+            background: var(--secondary);
+            color: white;
+            cursor: default;
+        }
+
+        /* Blueprint Responsive Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        tr:hover {
+            background-color: #f1f2f6;
+        }
+
+        /* Grid for Failures & Advantages */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+        }
+
+        ul {
+            list-style-position: inside;
+            padding-left: 5px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .danger-list li {
+            list-style-type: "❌ ";
+        }
+
+        .success-list li {
+            list-style-type: "✨ ";
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .inst-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="inst-header">
+        <div class="inst-info">
+            <h5>Sorsogon State University</h5>
+            <p>College of Business and Management</p>
+        </div>
+        <div class="inst-info" style="text-align: right;">
+            <p>Magsaysay Street, Salog (Pob.), Sorsogon City</p>
+            <p>Tel: 056 211-0103 | cbm@sorsu.edu.ph</p>
+        </div>
+    </div>
+
+    <header>
+        <h1>TravelStay.com</h1>
+        <h2>Service Blueprint Worksheet & Design Profile</h2>
+        
+        <div class="meta-box">
+            <p><strong>Course/Section:</strong> BS Entrepreneurship 2B</p>
+            <p style="margin-top: 10px; font-weight: 600; color: #ffeb3b;">Prepared By:</p>
+            <p>Eymard Amador • Royce Allyzza D. Dematera • Justin Gosgolan • Mark Gian G. Laban</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h3>Project Objective & Concept</h3>
+            <p style="margin-bottom: 20px; color: var(--gray); font-style: italic;">
+                Objective: This profile maps the custom journey, website interface (frontstage), backend systems (backstage), and support processes to cleanly visualize a high-functioning digital service environment.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>Business Type</h4>
+                    <p>Online Short-Term Rental Marketplace</p>
+                </div>
+                <div class="card">
+                    <h4>Target Market</h4>
+                    <p>Travelers, tourists, business professionals, and remote workers.</p>
+                </div>
+                <div class="card">
+                    <h4>Service Description</h4>
+                    <p>An online platform where travelers can easily search, compare, and book unique short-term rental properties with secure online payments and direct host interaction.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3>Website Customer Journey Steps</h3>
+            <div class="steps-container">
+                <div class="step-bubble">1. Visit TravelStay.com</div>
+                <div class="step-bubble">2. Search Location & Dates</div>
+                <div class="step-bubble">3. Filter & Compare</div>
+                <div class="step-bubble">4. View Property Details</div>
+                <div class="step-bubble">5. Book Stay</div>
+                <div class="step-bubble">6. Make Payment</div>
+                <div class="step-bubble">7. Confirmation & Check-In</div>
+            </div>
+        </section>
+
+        <section>
+            <h3>Website Service Blueprint Matrix</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Actions</th>
+                            <th>Frontstage (Website Interface)</th>
+                            <th>Backstage (System Processes)</th>
+                            <th>Support Processes</th>
+                            <th>Digital/Physical Evidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Open Website</strong></td>
+                            <td>Homepage loads</td>
+                            <td>Server processes request</td>
+                            <td>Cloud hosting</td>
+                            <td>Homepage screen</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Search location</strong></td>
+                            <td>Search bar displayed</td>
+                            <td>System retrieves listings</td>
+                            <td>Database management</td>
+                            <td>Search results page</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Apply filters</strong></td>
+                            <td>Filter options appear</td>
+                            <td>System applies filters</td>
+                            <td>Search algorithm</td>
+                            <td>Filtered listings</td>
+                        </tr>
+                        <tr>
+                            <td><strong>View listing</strong></td>
+                            <td>Property details shown</td>
+                            <td>Listing data pulled</td>
+                            <td>Host listing management</td>
+                            <td>Property page</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Book stay</strong></td>
+                            <td>Booking form appears</td>
+                            <td>Availability checked</td>
+                            <td>Booking management system</td>
+                            <td>Booking form</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Make payment</strong></td>
+                            <td>Payment page displayed</td>
+                            <td>Transaction processed</td>
+                            <td>Payment gateway</td>
+                            <td>Payment receipt</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Receive confirmation</strong></td>
+                            <td>Confirmation page & email</td>
+                            <td>Booking recorded</td>
+                            <td>Email/SMS provider</td>
+                            <td>Confirmation email</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Check-in</strong></td>
+                            <td>Host instructions displayed</td>
+                            <td>Access details shared</td>
+                            <td>Host support system</td>
+                            <td>Digital key / check-in guide</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <section>
+                <h3>Optimization & Risk Mitigation</h3>
+                <h4 style="margin: 10px 0; color: #c0392b;">Possible Failure Points</h4>
+                <ul class="danger-list">
+                    <li>Website crash or slow server loading speeds</li>
+                    <li>Payment gateway transaction errors</li>
+                    <li>Double booking scheduling issues</li>
+                    <li>Inaccurate or unverified listing information</li>
+                </ul>
+                
+                <h4 style="margin: 20px 0 10px 0; color: #27ae60;">Improvement Strategies</h4>
+                <ul class="success-list">
+                    <li>Scale up dynamic cloud server capacity</li>
+                    <li>Integrate multiple alternative secure payment systems</li>
+                    <li>Deploy a real-time instant API availability engine</li>
+                    <li>Implement strict host identity verification and robust reviews</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Strategic Competitive Advantage</h3>
+                <p style="margin-bottom: 15px;">TravelStay.com differentiates itself in the busy web landscape through optimized design principles:</p>
+                <ul class="success-list">
+                    <li><strong>Global Reach:</strong> Expansive short-term rental market footprint.</li>
+                    <li><strong>Curated Accommodations:</strong> Wide variety of highly unique local stays.</li>
+                    <li><strong>Open Ecosystem:</strong> Clear, direct communication pipelines between hosts and guests.</li>
+                    <li><strong>Ironclad Security:</strong> Premium, friction-free online booking and transactional safety.</li>
+                </ul>
+            </section>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 TravelStay.com • Designed for Sorsogon State University Project Architecture Portfolio</p>
+    </footer>
+
+</body>
+</html>
